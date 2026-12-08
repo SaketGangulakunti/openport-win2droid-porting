@@ -220,3 +220,15 @@ Build Once. Play Anywhere.
 
 
 Created by Saket Gangulakunti
+
+
+
+
+
+
+Proof-of-concept:
+
+Before:WINDOWS.EXE
+
+<img width="1918" height="1076" alt="image" src="https://github.com/user-attachments/assets/88eeceab-1565-49f6-b0fc-ce7e88eac0d0" />
+
