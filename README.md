@@ -232,3 +232,11 @@ Before:WINDOWS.EXE
 
 <img width="1918" height="1076" alt="image" src="https://github.com/user-attachments/assets/88eeceab-1565-49f6-b0fc-ce7e88eac0d0" />
 
+
+
+
+After: ANDROID PORT:
+
+<img width="1080" height="2400" alt="Screenshot_20261208_205356_Puzzledopia" src="https://github.com/user-attachments/assets/531cea2a-7879-43d4-9397-264c55db29bd" />
+
+
