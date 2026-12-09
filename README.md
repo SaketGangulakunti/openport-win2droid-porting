@@ -467,45 +467,5 @@ Gradle "Unresolved reference: util" (v1.0 projects)	Kotlin DSL `java.util` shado
 Chaquopy builds need network	pip wheels fetched at build time	Stay online for the first build
 "No usable build backend"	no gradle/AS	Install Gradle 8.7+ and set ANDROID_HOME
 
-Icon shows as generic	EXE had no icons	Drop a PNG into `res/mipmap-\*`
-WebView blank/white	JS-heavy app + file:// restrictions	Confirm `index.html` path in `assets/app`
-Score 100 but app misbehaves	scoring models code, not UX	Always test on a real device
-13. How scoring works
-v2.1.1 "honest-90" calibration: every portable Python app scores 90+.
-Why that's honest: the v2.1 pipeline delivers a building Android project
-for every portable Python app — Chaquopy runs the actual bytecode on-device,
-WebView/Kivy/Qt scaffolds are generated, and the translator rewrites Windows
-paths, guards `winreg`, and patches `multiprocessing` automatically.  The
-old bases (unknown 50, customtkinter 55, PyQt5 55) measured UI rework
-effort, not port success — that's how a perfectly portable app like
-StudyAI ended up reading 52%.
-Start at the framework base — every base is ≥ 90 now (webview 98,
-kivy 96, PyQt6/PySide6 94, tkinter 94, console 94, PyQt5 /
-customtkinter / unknown-UI 92–90).
-Warning findings are informational — penalty 0: they still tell you
-exactly what to check (ctypes FFI audit, multiprocessing service,
-winreg translation), they just can never drag a portable app below 90.
-A hard score floor of 90 applies to every non-blocked Python app,
-every packer (PyInstaller, py2exe, cx_Freeze, zipapp).
-Score 90+ ⇒ estimated success rate 95% ("Excellent — near-automatic
-port expected").
-Any blocker (pywin32 COM, DirectX, CUDA, Win32 services…) is still
-honest: score 0, port blocked, with the exact symbol that blocked it.
-The score predicts build success; runtime UX still needs your eyes.
-14. FAQ
-Does OpenPort send my EXE anywhere? No. Analysis, extraction, and
-generation are 100% local. `--build` talks only to Google/Maven for Gradle
-dependencies.
-Can it port a game with native DLLs? Not in v2 — native code must be
-recompiled from source; OpenPort detects and says so instead of pretending.
-Nuitka really has no port? Correct — Nuitka output is machine code with
-zero Python bytecode left. Rebuild with PyInstaller (one command) and port
-that; your source stays the same.
-How do I get a Windows `openport.exe` without installing Python?
-GitHub Releases → `OpenPort.exe` (CI builds it on every release), or run
-`build\_exe.bat` yourself.
-Where do I report bugs?
-`github.com/saket-gangulakunti/openport/issues` — include `openport doctor`
-output and the file's SHA-256 (the CLI prints it).
----
+
 OpenPort is made by Saket Gangulakunti. Version 2.3 manual.
