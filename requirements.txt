@@ -1,0 +1,6 @@
+# OpenPort v2.3 runtime dependencies — all MIT/Apache licensed.
+# Made by Saket Gangulakunti.
+# v2.3: GUI removed — the CLI is the whole product now (no PyQt6 needed).
+pefile>=2023.2.7        # PE header & resource analysis
+Pillow>=10.0            # icon rendering + adaptive launcher icons
+rich>=13.0              # the elegant CLI (tables, progress, pagers)

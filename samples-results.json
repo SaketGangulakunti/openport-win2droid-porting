@@ -1,0 +1,257 @@
+{
+  "app_count": 13,
+  "built": {
+    "stardodger": {
+      "ok": true,
+      "exe": "/home/z/my-project/download/OpenPort/samples/stardodger/dist/StarDodger.exe",
+      "size": 38448936,
+      "build_s": 24.8
+    },
+    "slidepuzzle": {
+      "ok": true,
+      "exe": "/home/z/my-project/download/OpenPort/samples/slidepuzzle/dist/SlidePuzzle.exe",
+      "size": 38451136,
+      "build_s": 24.7
+    },
+    "tknotepad": {
+      "ok": true,
+      "exe": "/home/z/my-project/download/OpenPort/samples/tknotepad/dist/TkNotepad.exe",
+      "size": 15638592,
+      "build_s": 11.6
+    },
+    "webdesk": {
+      "ok": true,
+      "exe": "/home/z/my-project/download/OpenPort/samples/webdesk/dist/WebDesk.exe",
+      "size": 74778632,
+      "build_s": 69.4
+    },
+    "logstats": {
+      "ok": true,
+      "exe": "/home/z/my-project/download/OpenPort/samples/logstats/dist/LogStats.exe",
+      "size": 12084480,
+      "build_s": 10.8
+    },
+    "miniblog": {
+      "ok": true,
+      "exe": "/home/z/my-project/download/OpenPort/samples/miniblog/dist/MiniBlog.exe",
+      "size": 74318208,
+      "build_s": 67.8
+    },
+    "bottledash": {
+      "ok": true,
+      "exe": "/home/z/my-project/download/OpenPort/samples/bottledash/dist/BottleDash.exe",
+      "size": 24804424,
+      "build_s": 23.8
+    },
+    "ctktodo": {
+      "ok": true,
+      "exe": "/home/z/my-project/download/OpenPort/samples/ctktodo/dist/CtkTodo.exe",
+      "size": 39260640,
+      "build_s": 24.9
+    },
+    "qtcalc": {
+      "ok": true,
+      "exe": "/home/z/my-project/download/OpenPort/samples/qtcalc/dist/QtCalc.exe",
+      "size": 62046896,
+      "build_s": 32.9
+    },
+    "datacrunch": {
+      "ok": true,
+      "exe": "/home/z/my-project/download/OpenPort/samples/datacrunch/dist/DataCrunch.exe",
+      "size": 36464872,
+      "build_s": 23.9
+    },
+    "psgtodo": {
+      "ok": true,
+      "exe": "/home/z/my-project/download/OpenPort/samples/psgtodo/dist/PsgTodo.exe",
+      "size": 98484664,
+      "build_s": 83.6
+    },
+    "remigallery": {
+      "ok": true,
+      "exe": "/home/z/my-project/download/OpenPort/samples/remigallery/dist/RemiGallery.exe",
+      "size": 24947040,
+      "build_s": 24.0
+    },
+    "eelnotes": {
+      "ok": true,
+      "exe": "/home/z/my-project/download/OpenPort/samples/eelnotes/dist/EelNotes.exe",
+      "size": 20613072,
+      "build_s": 21.0
+    }
+  },
+  "ports": {
+    "stardodger": {
+      "port_ok": true,
+      "rc": 0
+    },
+    "slidepuzzle": {
+      "port_ok": true,
+      "rc": 0
+    },
+    "tknotepad": {
+      "port_ok": true,
+      "rc": 0
+    },
+    "webdesk": {
+      "port_ok": true,
+      "rc": 0
+    },
+    "logstats": {
+      "port_ok": true,
+      "rc": 0
+    },
+    "miniblog": {
+      "port_ok": true,
+      "rc": 0
+    },
+    "bottledash": {
+      "port_ok": true,
+      "rc": 0
+    },
+    "ctktodo": {
+      "port_ok": true,
+      "rc": 0
+    },
+    "qtcalc": {
+      "port_ok": true,
+      "rc": 0
+    },
+    "datacrunch": {
+      "port_ok": true,
+      "rc": 0
+    },
+    "psgtodo": {
+      "port_ok": true,
+      "rc": 0
+    },
+    "remigallery": {
+      "port_ok": true,
+      "rc": 0
+    },
+    "eelnotes": {
+      "port_ok": true,
+      "rc": 0
+    }
+  },
+  "checks": {
+    "stardodger": {
+      "validated": true,
+      "project": "/home/z/my-project/download/OpenPort/samples-output/stardodger/openport-output/StarDodger/android/stardodger-pygame-android",
+      "kind": "pygame",
+      "ok": true,
+      "passed": 25,
+      "total": 25,
+      "failed": []
+    },
+    "slidepuzzle": {
+      "validated": true,
+      "project": "/home/z/my-project/download/OpenPort/samples-output/slidepuzzle/openport-output/SlidePuzzle/android/slidepuzzle-pygame-android",
+      "kind": "pygame",
+      "ok": true,
+      "passed": 25,
+      "total": 25,
+      "failed": []
+    },
+    "tknotepad": {
+      "validated": true,
+      "project": "/home/z/my-project/download/OpenPort/samples-output/tknotepad/openport-output/TkNotepad/android/tknotepad-buildozer",
+      "kind": "buildozer",
+      "ok": true,
+      "passed": 15,
+      "total": 15,
+      "failed": []
+    },
+    "webdesk": {
+      "validated": true,
+      "project": "/home/z/my-project/download/OpenPort/samples-output/webdesk/openport-output/WebDesk/android/app-android",
+      "kind": "gradle",
+      "ok": true,
+      "passed": 45,
+      "total": 45,
+      "failed": []
+    },
+    "logstats": {
+      "validated": true,
+      "project": "/home/z/my-project/download/OpenPort/samples-output/logstats/openport-output/LogStats/android/logstats-android",
+      "kind": "chaquopy",
+      "ok": true,
+      "passed": 50,
+      "total": 50,
+      "failed": []
+    },
+    "miniblog": {
+      "validated": true,
+      "project": "/home/z/my-project/download/OpenPort/samples-output/miniblog/openport-output/MiniBlog/android/miniblog-android",
+      "kind": "chaquopy",
+      "ok": true,
+      "passed": 50,
+      "total": 50,
+      "failed": []
+    },
+    "bottledash": {
+      "validated": true,
+      "project": "/home/z/my-project/download/OpenPort/samples-output/bottledash/openport-output/BottleDash/android/count-android",
+      "kind": "gradle",
+      "ok": true,
+      "passed": 45,
+      "total": 45,
+      "failed": []
+    },
+    "ctktodo": {
+      "validated": true,
+      "project": "/home/z/my-project/download/OpenPort/samples-output/ctktodo/openport-output/CtkTodo/android/ctktodo-buildozer",
+      "kind": "buildozer",
+      "ok": true,
+      "passed": 15,
+      "total": 15,
+      "failed": []
+    },
+    "qtcalc": {
+      "validated": true,
+      "project": "/home/z/my-project/download/OpenPort/samples-output/qtcalc/openport-output/QtCalc/android/qtcalc-android",
+      "kind": "chaquopy",
+      "ok": true,
+      "passed": 50,
+      "total": 50,
+      "failed": []
+    },
+    "datacrunch": {
+      "validated": true,
+      "project": "/home/z/my-project/download/OpenPort/samples-output/datacrunch/openport-output/DataCrunch/android/datacrunch-android",
+      "kind": "chaquopy",
+      "ok": true,
+      "passed": 50,
+      "total": 50,
+      "failed": []
+    },
+    "psgtodo": {
+      "validated": true,
+      "project": "/home/z/my-project/download/OpenPort/samples-output/psgtodo/openport-output/PsgTodo/android/psgtodo-buildozer",
+      "kind": "buildozer",
+      "ok": true,
+      "passed": 15,
+      "total": 15,
+      "failed": []
+    },
+    "remigallery": {
+      "validated": true,
+      "project": "/home/z/my-project/download/OpenPort/samples-output/remigallery/openport-output/RemiGallery/android/remigallery-android",
+      "kind": "chaquopy",
+      "ok": true,
+      "passed": 50,
+      "total": 50,
+      "failed": []
+    },
+    "eelnotes": {
+      "validated": true,
+      "project": "/home/z/my-project/download/OpenPort/samples-output/eelnotes/openport-output/EelNotes/android/eelnotes-android",
+      "kind": "chaquopy",
+      "ok": true,
+      "passed": 50,
+      "total": 50,
+      "failed": []
+    }
+  },
+  "headline": "13/13 ported \u00b7 13/13 projects pass validation"
+}

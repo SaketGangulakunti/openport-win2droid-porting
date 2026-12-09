@@ -1,247 +1,151 @@
-# Openport
-
-OpenPort
-
-Build Once. Play Anywhere.
-
-
-Proven Example
-Conundrum (Windows EXE) ↓ Generated Android APK ↓ No issues encountered, more info at bottom of the README
-
-
-OpenPort is a next-generation game porting and app porting platform that helps developers bring games and applications between Windows, Android, Linux, ARM devices, gaming handhelds, and future platforms with significantly less effort. Instead of forcing developers to rewrite large sections of code for every platform, OpenPort analyzes projects and provides compatibility reports, optimization suggestions, translation layers, and automation tools.
-
-
-
-The goal of OpenPort is simple: allow developers to focus on building great games instead of spending months solving platform-specific problems.
-
-
-
-Why OpenPort Exists:
-
-Game development is becoming increasingly fragmented. Developers often want their games to run on Windows, Android, Linux, Steam Deck-like devices, ARM computers, and future gaming hardware. Unfortunately, every platform has its own APIs, input systems, performance requirements, and restrictions.
-
-
-
-Porting a game or app often requires:
-
-Reworking controls
-Rebuilding graphics systems
-Optimizing assets
-Solving compatibility issues
-Testing dozens of devices
-
-
-
-OpenPort aims to reduce this workload by acting as a bridge between platforms.
-
-Core Features
-OpenPort Analyzer
-Before starting a port, OpenPort scans the project and generates a detailed platform compatibility report.
-
-
-
-The analyzer reviews:
-
-Source code
-Assets
-Dependencies
-Graphics APIs
-Audio systems
-Input systems
-Performance bottlenecks
-Developers receive a compatibility score and recommendations for each target platform.
-
-
-
-Smart Conversion Engine
-
-OpenPort automatically identifies platform-specific code and suggests compatible alternatives.
-
-
-Examples include:
-
-Windows keyboard input → Android touch controls
-Desktop file access → Android storage systems
-Windows APIs → Cross-platform replacements
-
-
-
-
-This helps eliminate repetitive development work.
-
-Universal Input Translator
-
-Controls are one of the biggest challenges during porting.
-
-
-
-OpenPort includes support for:
-
-Keyboard
-Mouse
-Touchscreen
-Game controllers
-Gyroscope
-Motion sensors
-Gaming handheld buttons
-
-
-The translator can automatically create mobile control layouts and controller profiles.
-
-Graphics Compatibility Layer
-
-Different platforms use different graphics technologies.
-
-
-
-OpenPort helps developers understand and adapt rendering systems including:
-
-DirectX
-Vulkan
-OpenGL
-OpenGL ES
-
-The platform can identify unsupported rendering features and suggest alternatives.
-
-ARM Optimization Framework
-
-As ARM processors become more common across phones, tablets, and computers, OpenPort includes powerful ARM-focused tools.
-
-Features include:
-
-ARM64 compatibility analysis
-Performance recommendations
-CPU optimization reports
-Battery efficiency suggestions
-Hardware capability detection
-Asset Optimization System
-
-Games created for desktop systems often contain assets that are too large for mobile devices.
-
-
-OpenPort can:
-
-Analyze texture usage
-Compress resources
-Optimize audio
-Reduce memory consumption
-Create device-specific asset profiles
-
-
-
-This allows developers to target both low-end and high-end devices more effectively.
-
-OpenPort AI Assistant
-
-The built-in AI assistant helps explain technical issues in plain English.
-
-
-
-Instead of showing confusing compatibility warnings, the assistant provides:
-
-Explanations
-Optimization suggestions
-Migration strategies
-Performance improvement recommendations
-Platform-specific guidance
-
-This makes advanced porting more accessible to indie developers.
-
-
-
-Performance Simulation
-
-OpenPort can estimate how a game may behave on different hardware classes.
-
-Profiles include:
-
-Entry-level Android devices
-Mid-range smartphones
-Flagship phones
-Windows PCs
-Windows ARM devices
-Linux desktops
-Gaming handhelds
-
-Developers can identify performance issues early in development.
-
-Future Roadmap
-OpenPort Cloud
-
-Run compatibility checks and automated tests using cloud-based virtual devices without owning physical hardware.
-
-
-
-OpenPort Marketplace
-
-A community-driven marketplace where developers can share:
-
-Porting scripts
-Compatibility profiles
-Performance presets
-Input mappings
-Optimization templates
-OpenPort SDK
-
-Allow custom engines and development tools to integrate directly with OpenPort.
-
-
-
-OpenPort Studio
-
-A visual interface for managing projects, compatibility reports, assets, performance metrics, and deployment pipelines from a single dashboard.
-
-Target Users
-
-OpenPort is designed for:
-
-Indie game developers
-Mobile developers
-Emulator developers
-Software engineers
-ARM application developers
-Game preservation communities
-Students learning cross-platform development
-Long-Term Vision
-
-
-
-
-
-Core Moto:
-OpenPort aims to become the standard toolkit for cross-platform software development.
-
-Just as Git helps developers manage source code and Unreal helps developers build games, OpenPort aims to help developers move software between platforms faster, safer, and more efficiently.
-
-The long-term goal is a future where developers can create software once and deploy it almost anywhere with minimal additional work.
-
-OpenPort isn't just a tool. It's a bridge between platforms.
-
-
-
-Build Once. Play Anywhere.
-
-
-
-Created by Saket Gangulakunti
-
-
-
-
-
-
-Proof-of-concept:
-
-Before:WINDOWS.EXE
-
-<img width="1918" height="1076" alt="image" src="https://github.com/user-attachments/assets/88eeceab-1565-49f6-b0fc-ce7e88eac0d0" />
-
-
-
-
-After: ANDROID PORT:
-
-<img width="1080" height="2400" alt="Screenshot_20261208_205356_Puzzledopia" src="https://github.com/user-attachments/assets/531cea2a-7879-43d4-9397-264c55db29bd" />
-
-
+<div align="center">
+
+# OpenPort
+
+**Build Once. Play Anywhere.**
+
+**Windows apps → Android. Automatically.**
+
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)]()
+[![License MIT](https://img.shields.io/badge/license-MIT-green)]()
+[![Made by Saket Gangulakunti](https://img.shields.io/badge/made%20by-Saket%20Gangulakunti-2563eb)]()
+
+*PyInstaller · py2exe · cx_Freeze · zipapp · Electron · Unity — one command.*
+
+</div>
+
+---
+
+OpenPort ports Windows applications to Android — analyze → extract →
+translate → generate → build — and produces a complete, buildable Android
+Studio project (plus a real APK when you have the SDK). Works fully
+offline, from any folder, as a CLI — and **builds itself**: when a Gradle
+build fails, OpenPort diagnoses the failure, fixes it (SDK paths, JDK,
+JVM memory, licenses, missing platforms, stale caches…) and retries
+automatically, up to 6 attempts.
+
+Made by **Saket Gangulakunti**.
+
+## The 60-second tour
+
+![analyze](docs/screenshots/02-analyze.png)
+
+```bat
+openport doctor                    :: check your environment
+openport Conundrum.exe --build     :: port ANY app — auto-detected
+openport build <project>           :: self-fixing build (fixes issues itself)
+```
+
+Every command also works as a module — same binary, no install needed:
+
+```bash
+python -m openport build <folder>  # relative paths fine; wrapper-only machines fine
+```
+
+```
+╭─ Analysis ────────────────────────────────────╮
+│ Application   Conundrum                        │
+│ Framework     WEBVIEW                          │
+│ Modules       473                              │
+│ Android compatibility score : 98%             │
+│ Estimated success rate     : ~95%              │
+╰───────────────────────────────────────────────╯
+✓ Android project generated → openport-output/Conundrum/
+✓ APK built → app-debug.apk (5.8 MB, signed)
+```
+
+## What OpenPort ports
+
+| App type | Result | Auto-build APK? |
+|---|---|---|
+| **PyInstaller** onefile/onedir | full port (Chaquopy / WebView) | Yes |
+| **pygame / pygame-ce games** (v2.2) | buildozer project + pygame-ce + **touch shim** (virtual joystick → KEY events) | Yes |
+| **pywebview** apps (any packer) | WebView shell APK | Yes |
+| **PyQt5 / PySide6 / tkinter / Kivy** | matched Android project | Yes |
+| **py2exe · cx_Freeze · zipapp** | full Python port | Yes |
+| **Electron** (`app.asar`) | Android WebView project, whole UI in assets | Yes |
+| **Unity** (IL2CPP/Mono, folder or EXE — v2.2) | asset workspace + WebGL APK with **injected virtual controller** (joystick + A/B/X buttons → Keyboard/Mouse events, no source needed) + touch-map.json | WebGL only |
+| **.NET / C# / VB** (v2.1) | porting workspace: CLR analysis, MAUI scaffold, icons — WebView APK when CefSharp/WebView2 | webview only |
+| **Native C/C++ / Go** (v2.1) | porting workspace: import forensics, NDK scaffold, framework fingerprints | webview only |
+| **Game/app folders** (v2.2) | drop the FOLDER — Unity/Electron/webgl/zipapp detected, or the main EXE inside is picked | — |
+| **Nuitka** | honest explanation + 1-command rebuild path | — |
+| Anything else | *what the file is* + what to use instead | — |
+
+**`openport scan`** (v2.1) finds the apps themselves — Downloads, Desktop,
+Documents, Music, Pictures, Videos … every standard user folder — so the EXE
+you want is never invisible again.
+
+## Install
+
+```bash
+pip install .            # from this repo — the openport command, any folder
+# or grab the prebuilt OpenPort.exe from GitHub Releases (no Python needed)
+```
+
+Full instructions: **`docs/MANUAL.md`** (or `openport manual` once installed) —
+install, porting every app type, building, signing for the Play Store, and a
+troubleshooting table covering every error class.
+
+## How it works
+
+```
+Windows app ─► recognize ─► analyze ─► extract ─► translate ─► generate ─► build
+                packer        score +      every       Windows     Android     Gradle →
+                detection     findings    module       → Android   Studio      APK +
+                (7 packers)   (40+ rules)  recovered    mappings    project     signature
+```
+
+- **Recognition** — one scanner identifies PyInstaller, py2exe, cx_Freeze,
+  zipapp, Electron, Unity, Nuitka, .NET, Go, native MSVC, WebView2 helpers.
+  Whatever you drop, you get the *right* answer — never "input not supported".
+- **Discovery** (`openport scan`) — the whole-PC app finder: standard user
+  folders (Windows Known Folders / XDG / macOS), installer/driver noise
+  filtered, every candidate sniffed and ranked best-first.
+- **Analyzer** — PE parsing (pefile with a pure-stdlib fallback), PyInstaller
+  CArchive + PYZ reading, entry bytecode inspection, icon extraction, and a
+  40-rule Android compatibility database with an honest 0–100 score.
+- **PE toolkit + v2.1 porters** — pure-stdlib import-table / CLR / version-info
+  / icon parsing feeding the .NET porter (MAUI scaffold, WebView APK for
+  CefSharp/WebView2) and the native C/C++/Go porter (NDK scaffold with a
+  wired JNI bridge, engine-aware porting plans).
+- **Generator** — WebView shell (the Puzzledopia-proven shape), Chaquopy
+  terminal, or Buildozer/Kivy projects — with icons, splash, manifest,
+  signing config, and a BUILD.md. **Every Gradle project ships the vendored
+  Gradle 8.7 wrapper** — no system Gradle needed, ever (v2.3).
+- **Builder** — Gradle → Android Studio Gradle → Buildozer fallback chain,
+  real-time `Popen` log streaming, a 10-point APK validator ending in
+  `apksigner verify`, and (v2.3) the **self-fixing build**: failed runs
+  are diagnosed against a known-cause table (SDK location, JDK mismatch,
+  out-of-memory, daemon crash, corrupt dependency cache, unaccepted
+  licenses, missing platforms, stale locks, Gradle too old), the fix is
+  applied, and the build retried — up to 6 attempts.
+
+## Repository layout
+
+```
+openport/            the package
+  cli.py            elegant CLI (analyze / port / unity / electron / build / doctor / manual)
+  core/             recognition, analyzer, extractor, packagers, porters, build/
+  assets/gradle/    vendored Gradle 8.7 wrapper — shipped with every project
+docs/MANUAL.md      the complete manual
+docs/screenshots/   real CLI screenshots
+.github/workflows   CI + release builds (Windows/macOS/Linux exes)
+tests/              pytest suite
+build_exe.bat/.sh   one-command compiled executable (self-checking)
+scripts/make_release.py   release self-check + zip builder
+```
+
+## Proof it works
+
+The **Puzzledopia** pywebview/PyInstaller app was ported end-to-end by
+OpenPort: analysis score **98**, generated Gradle project, `assembleDebug`
+→ **5.8 MB signed APK**. That same shape is what Electron ports produce.
+
+## Contributing
+
+Issues and PRs welcome — see `CONTRIBUTING.md`. Bug reports that include
+`openport doctor` output get fixed fastest.
+
+## License
+
+MIT — © Saket Gangulakunti. See `LICENSE`.
