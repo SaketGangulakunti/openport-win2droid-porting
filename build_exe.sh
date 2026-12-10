@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# OpenPort v2.3 — self-fixing build script (produces the native binary; use
+# OpenPort v2.4 — self-fixing build script (produces the native binary; use
 # build_exe.bat on Windows for OpenPort.exe). Made by Saket Gangulakunti.
 # Every step self-checks and repairs: missing dependencies are installed
 # automatically, a failed compile is retried once with a clean cache, and

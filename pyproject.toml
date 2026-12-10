@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openport"
-version = "2.3.1"
+version = "2.4.0"
 description = "Build Once. Play Anywhere. Windows apps (PyInstaller/py2exe/cx_Freeze/Electron/Unity) to Android."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -27,4 +27,13 @@ include = ["openport*"]
 [tool.setuptools.package-data]
 # v2.3: the vendored Gradle wrapper ships with pip installs too —
 # every generated project self-bootstraps Gradle 8.7.
-openport = ["assets/gradle/*"]
+# v2.4: the native engine templates (GB core / HUD / console) and the logo
+# ship as well — the porters copy them into every generated project.
+openport = [
+    "assets/gradle/*",
+    "assets/native/*",
+    "assets/native/gb/cpp/*", "assets/native/gb/*",
+    "assets/native/hud/cpp/*", "assets/native/hud/*",
+    "assets/native/console/cpp/*", "assets/native/console/*",
+    "assets/logo/*",
+]

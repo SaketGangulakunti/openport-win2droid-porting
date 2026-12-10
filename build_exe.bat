@@ -1,8 +1,10 @@
 @echo off
-REM OpenPort v2.3 — self-fixing one-click Windows build. Made by Saket Gangulakunti.
+REM OpenPort v2.4 — self-fixing one-click Windows build. Made by Saket Gangulakunti.
 REM Produces dist\OpenPort.exe: the full CLI (analyze / port / scan / unity /
 REM electron / dotnet / native / build / doctor / manual) with pefile, Pillow
 REM and rich bundled — no GUI (v2.3 removed it; the CLI is the product).
+REM v2.4: the exe carries the official OpenPort logo as its icon
+REM (openport/assets/logo/openport_logo.ico — rendered by the project).
 REM Every step self-checks and repairs: missing dependencies are installed
 REM automatically, a failed compile is retried once with a clean cache, and
 REM the finished exe is smoke-tested before the script reports success.
@@ -52,9 +54,12 @@ dist\OpenPort.exe --no-banner doctor || (
 echo.
 echo == Done — made by Saket Gangulakunti ==
 echo    Run it:      dist\OpenPort.exe
-echo    Port an app: dist\OpenPort.exe Conundrum.exe
-echo    Build APK:   dist\OpenPort.exe build openport-output\myapp-android
-echo    Doctor:      dist\OpenPort.exe doctor
-echo    Any folder:  setx PATH "%%PATH%%;%%CD%%\dist"
+echo    Port an app (v2.4 — the APK builds automatically):
+echo                  dist\OpenPort.exe Conundrum.exe
+echo    Generate only:
+echo                  dist\OpenPort.exe port Conundrum.exe --no-build
+echo    Build APK:  dist\OpenPort.exe build openport-output\myapp-android
+echo    Doctor:     dist\OpenPort.exe doctor
+echo    Any folder: setx PATH "%%PATH%%;%%CD%%\dist"
 echo.
 pause
