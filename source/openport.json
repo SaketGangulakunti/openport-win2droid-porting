@@ -1,0 +1,17 @@
+{
+  "generator": "openport/3.0",
+  "strategy": "webview_url",
+  "source": {
+    "exe": "studyai.exe"
+  },
+  "app": {
+    "name": "Browser",
+    "package": "app.openport.browser",
+    "url": "https://study-ai-helper.base44.app"
+  },
+  "android": {
+    "minSdk": 24,
+    "targetSdk": 34,
+    "buildLane": "aapt2-javac-d8-apksigner (offline)"
+  }
+}
