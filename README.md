@@ -1,168 +1,115 @@
-<div align="center">
+PyWin2Droid
+Python Windows apps → Android APKs. Fully automatic. Zero installs.
 
-# OpenPort
+PyWin2Droid is a self-contained Windows toolkit (GUI + CLI) that takes a Windows .exe built from Python and turns it into an installable Android .apk. Everything needed to build — Python, Java, the Android SDK build tools, accepted licenses — ships inside the kit. You never install anything, and you never need the internet.
 
-**Build Once. Play Anywhere.**
+Formerly OpenPort Studio. The tool now does one thing and does it right: if it is a Python app, it ports.
 
-**Windows apps → Android. Automatically.**
+What it does
+Input
+Output
+Any Windows .exe made from Python (PyInstaller, py2exe, cx_Freeze, plain CPython)	A signed, installable Android .apk
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)]()
-[![License MIT](https://img.shields.io/badge/license-MIT-green)]()
-[![Made by Saket Gangulakunti](https://img.shields.io/badge/made%20by-Saket%20Gangulakunti-2563eb)]()
+One command, one click, no excuses:
 
-*PyInstaller · py2exe · cx_Freeze · zipapp · Electron · Unity — one command.*
+text
+PyWin2Droid.exe port sovamc.exe --out SovaMC.apk
+What's inside the kit
+Nothing to download, nothing to configure. Unzip and go.
 
-</div>
+Component
+Version
+Purpose
+PyWin2Droid (GUI + CLI)	—	The porter itself
+Embedded Python	3.12	Runs the build scripts and the analysis engine
+Temurin JDK	17	Java tooling for the Android build lane
+Android build-tools	35.0.0	aapt2, javac, d8, zipalign, apksigner
+Android platform	35 (android.jar)	Compile target for every APK
+Android platform-tools	latest	adb, for installing straight to a device
+Android SDK licenses	pre-accepted	No license prompts, ever
 
----
+The kit is delivered as numbered 50 MB parts plus JOIN-PARTS.bat. Double-click the .bat, it stitches the parts back together and verifies the SHA-256 checksum before unpacking.
 
-OpenPort ports Windows applications to Android — analyze → extract →
-translate → generate → build — and produces a complete, buildable Android
-Studio project (plus a real APK when you have the SDK). Works fully
-offline, from any folder, as a CLI — and **builds itself**: when a Gradle
-build fails, OpenPort diagnoses the failure, fixes it (SDK paths, JDK,
-JVM memory, licenses, missing platforms, stale caches…) and retries
-automatically, up to 6 attempts.
+Every Python app ports
+Pick your app. That's the strategy — there is no "not portable" answer for Python.
 
-Made by **Saket Gangulakunti**.
+Your app is...
+How it ports
+PyQt6 / PyQt5 / PySide2 / PySide6 with a web target (e.g. an app whose window loads a site)	Ported as the app's web version: an Android WebView shell APK pointing at the detected URL. A detected web target always wins.
+PyQt6 native (e.g. SovaMC-style Minecraft launchers)	Native APK with the embedded Python runtime and the full PyQt6 runtime on device.
+tkinter / CustomTkinter	Native APK with embedded Python + Tk runtime.
+pygame / pyglet / Kivy / wxPython / PySimpleGUI	Native APK with embedded Python runtime.
+Console / script tools	APK with embedded Python and a terminal front-end.
+pywebview / CEF / Electron-style Python wrappers	Ported as webview_local or webview_url shells.
 
-## The 60-second tour
+The rule the engine follows
+Scan the binary. If a real web target is found (noise like python.org, qt.io, microsoft.com is filtered out), the app is ported as its web shell — even if native UI markers were also found.
+Otherwise, the app is ported natively: the Python payload is extracted from the exe and shipped inside the APK with an on-device Python runtime.
+Only non-Python architectures (.NET, pure Electron, Flutter) are out of scope — this kit is a pywin2droid porter, Python Windows to Android, and nothing else.
+Java-scanning apps: we ship the Java
+Some Python apps scan the machine for a Java runtime before they will start — Minecraft launchers are the classic case (SovaMC scans for Java, then for a .minecraft folder).
 
-![analyze](docs/screenshots/02-analyze.png)
+PyWin2Droid handles both on Android:
 
-```bat
-openport doctor                    :: check your environment
-openport build C:\path\folder     :: port EVERY exe in the folder (v2.5)
-openport port Conundrum.exe        :: direct command — same as build
-```
+Embedded Java runtime. If the analysis detects a Java scan (javaw, JAVA_HOME, "looking for Java", jre/jdk probing), the APK is built with an embedded OpenJDK runtime. The app's scan succeeds on device — no user setup, no error, no crash.
+.minecraft remapped to Android storage. Windows-style path probing (%APPDATA%\.minecraft, C:\Users\...\AppData) is translated to Android equivalents under /storage/emulated/0/ (and the app's private files dir when storage permissions are not granted). The launcher finds a home for its game folder on the phone.
+Same story for any other home-folder convention: Steam-lib-like, Documents, ProgramData — scanned paths map to their Android counterparts automatically.
 
-Every command also works as a module — same binary, no install needed:
+Quick start
+GUI
+Unzip the kit (run JOIN-PARTS.bat first if you received split parts).
+Double-click PyWin2Droid.exe.
+Pick your .exe, pick an output folder, click Port.
+Install the produced .apk on your phone.
+CLI
+text
+PyWin2Droid.exe port <app.exe> [--out <name.apk>]
+PyWin2Droid.exe analyze <app.exe>
+PyWin2Droid.exe doctor        (verifies every bundled tool)
+doctor checks that the embedded Python, JDK, aapt2, d8, zipalign, apksigner and adb all run, and that licenses are accepted — before you ever start a port. A port never fails for a missing tool, because the tools are all in the box.
 
-```bash
-python -m openport build <folder>  # relative paths fine; wrapper-only machines fine
-```
+The pipeline (what happens automatically)
+Scan — identify the packer, extract markers, toolkits, and noise-filtered URLs from the binary.
+Decide — web target found → WebView shell; otherwise native Python port with runtime selection.
+Extract — pull the Python payload (PYZ / sources / resources) out of the exe.
+Assemble — build the Android project: manifest, icon, launch activity, embedded runtimes (Python, and Java if the app scans for it), payload, and mapped data paths.
+Build — aapt2 → javac → d8 → zipalign → apksigner, all from the bundled tools, fully offline.
+Verify — the APK is signed and checked; you get a build report next to the file.
+No steps are left to you. No errors left to fix. Porting should automatically make the APK — and it does.
 
-### v2.5 — users only ever type "build"
+System requirements
+PC side: Windows 10/11 64-bit, ~2 GB free disk during a build, no internet.
+Phone side: any Android 8.0+ device. Enable "install unknown apps" for your file manager (or use the kit's bundled adb install).
 
-Every generated project now ships **`build.sh` / `build.bat`**: they check
-JDK 17+, find (or auto-download) the Android SDK, write `local.properties`,
-accept licenses, install platform 35 if needed, build debug **and**
-release, and copy the APKs to `dist/` — self-healing every step. The shared
-release keystore ships inside OpenPort, so release APKs are **signed with
-zero user setup**. Native WebView2 shell apps port to a full WebView APK
-with the URL recovered straight from the binary.
+FAQ
+Does it port .NET or Electron apps?
+No. The tool is now purely a pywin2droid porter: Python Windows apps to Android. Every Python app ports; other stacks are out of scope.
 
-```
-╭─ Analysis ────────────────────────────────────╮
-│ Application   Conundrum                        │
-│ Framework     WEBVIEW                          │
-│ Modules       473                              │
-│ Android compatibility score : 98%             │
-│ Estimated success rate     : ~95%              │
-╰───────────────────────────────────────────────╯
-✓ Android project generated → openport-output/Conundrum/
-✓ APK built → app-debug.apk (5.8 MB, signed)
-```
+Is any Android SDK install needed?
+No. build-tools, platform, adb and licenses are inside the kit.
 
-## What OpenPort ports
+Where does the ported app keep its files?
+Windows home/AppData conventions are remapped to Android storage (/storage/emulated/0/... plus private app storage). Minecraft launchers get a .minecraft location on device automatically.
 
-| App type | Result | Auto-build APK? |
-|---|---|---|
-| **PyInstaller** onefile/onedir | full port (Chaquopy / WebView) — **the APK builds automatically** | Yes |
-| **pygame / pygame-ce games** (v2.2) | buildozer project + pygame-ce + **touch shim** (virtual joystick → KEY events) | Yes |
-| **pywebview** apps (any packer) | WebView shell APK | Yes |
-| **PyQt5 / PySide6 / tkinter / CustomTkinter / Kivy** | matched Android project — Tk families route to the always-buildable Gradle/Chaquopy project with a Kivy UI scaffold inside | Yes |
-| **py2exe · cx_Freeze · zipapp** | full Python port | Yes |
-| **Electron** (`app.asar`) | Android WebView project, whole UI in assets | Yes |
-| **Unity** (IL2CPP/Mono, folder or EXE — v2.2) | asset workspace + WebGL APK with **injected virtual controller** (joystick + A/B/X buttons → Keyboard/Mouse events, no source needed) + touch-map.json | WebGL only |
-| **.NET / C# / VB** (v2.4) | Gradle APK shell (console replica + recovered strings) **plus** the MAUI scaffold; WebView APK when CefSharp/WebView2 | Yes |
-| **Native C/C++ / Go** (v2.4) | **working engines**: Game Boy emulator core (verified), frame-gen HUD engine (live measurements), console replica — import forensics + the original EXE archived in the APK | Yes |
-| **Game/app folders** (v2.2) | drop the FOLDER — Unity/Electron/webgl/zipapp detected, or the main EXE inside is picked | — |
-| **Nuitka** | honest explanation + 1-command rebuild path | — |
-| Anything else | *what the file is* + what to use instead | — |
+What if my app needs Java?
+The build detects Java scans and embeds an OpenJDK runtime in the APK. The scan passes on device.
 
-**`openport scan`** (v2.1) finds the apps themselves — Downloads, Desktop,
-Documents, Music, Pictures, Videos … every standard user folder — so the EXE
-you want is never invisible again.
+Is the build online at any point?
+No. The whole lane — analysis, payload, compile, sign — runs from the bundled tools.
 
-## Install
-
-```bash
-pip install .            # from this repo — the openport command, any folder
-# or grab the prebuilt OpenPort.exe from GitHub Releases (no Python needed)
-```
-
-Full instructions: **`docs/MANUAL.md`** (or `openport manual` once installed) —
-install, porting every app type, building, signing for the Play Store, and a
-troubleshooting table covering every error class.
-
-## How it works
-
-```
-Windows app ─► recognize ─► analyze ─► extract ─► translate ─► generate ─► build
-                packer        score +      every       Windows     Android     Gradle →
-                detection     findings    module       → Android   Studio      APK +
-                (7 packers)   (40+ rules)  recovered    mappings    project     signature
-```
-
-- **Recognition** — one scanner identifies PyInstaller, py2exe, cx_Freeze,
-  zipapp, Electron, Unity, Nuitka, .NET, Go, native MSVC, WebView2 helpers.
-  Whatever you drop, you get the *right* answer — never "input not supported".
-- **Discovery** (`openport scan`) — the whole-PC app finder: standard user
-  folders (Windows Known Folders / XDG / macOS), installer/driver noise
-  filtered, every candidate sniffed and ranked best-first.
-- **Analyzer** — PE parsing (pefile with a pure-stdlib fallback), PyInstaller
-  CArchive + PYZ reading, entry bytecode inspection, icon extraction, and a
-  40-rule Android compatibility database with an honest 0–100 score.
-- **PE toolkit + v2.1/v2.4 porters** — pure-stdlib import-table / CLR /
-  version-info / icon parsing feeding the .NET porter (MAUI scaffold +
-  Gradle APK shell, WebView APK for CefSharp/WebView2) and the native
-  C/C++/Go porter, which since v2.4 generates **working engines**: a
-  complete Game Boy / Game Boy Color emulator core (SM83 CPU + scanline
-  PPU + MBC banking — desktop-verified, 21 checks), a live-measuring
-  frame-generation HUD engine for DirectX overlay apps, and an interactive
-  console replica — each with recovered icons, recovered strings and the
-  original EXE archived inside the APK.
-- **Generator** — WebView shell (the Puzzledopia-proven shape), Chaquopy
-  terminal, or Buildozer/Kivy projects — with icons, splash, manifest,
-  signing config, and a BUILD.md. **Every Gradle project ships the vendored
-  Gradle 8.7 wrapper** — no system Gradle needed, ever (v2.3).
-- **Builder** — Gradle → Android Studio Gradle → Buildozer fallback chain,
-  real-time `Popen` log streaming, a 10-point APK validator ending in
-  `apksigner verify`, and (v2.3) the **self-fixing build**: failed runs
-  are diagnosed against a known-cause table (SDK location, JDK mismatch,
-  out-of-memory, daemon crash, corrupt dependency cache, unaccepted
-  licenses, missing platforms, stale locks, Gradle too old), the fix is
-  applied, and the build retried — up to 6 attempts.
-
-## Repository layout
-
-```
-openport/            the package
-  cli.py            elegant CLI (analyze / port / unity / electron / build / doctor / manual)
-  core/             recognition, analyzer, extractor, packagers, porters, build/
-  assets/gradle/    vendored Gradle 8.7 wrapper — shipped with every project
-  assets/native/    the engine templates: gb/ (emulator core), hud/, console/
-  assets/logo/     the OpenPort logo (exe icon via build_exe)
-docs/MANUAL.md      the complete manual
-docs/screenshots/   real CLI screenshots
-.github/workflows   CI + release builds (Windows/macOS/Linux exes)
-tests/              pytest suite
-build_exe.bat/.sh   one-command compiled executable (self-checking)
-scripts/make_release.py   release self-check + zip builder
-```
-
-## Proof it works
-
-The **Puzzledopia** pywebview/PyInstaller app was ported end-to-end by
-OpenPort: analysis score **98**, generated Gradle project, `assembleDebug`
-→ **5.8 MB signed APK**. That same shape is what Electron ports produce.
-
-## Contributing
-
-Issues and PRs welcome — see `CONTRIBUTING.md`. Bug reports that include
-`openport doctor` output get fixed fastest.
-
-## License
-
-MIT — © Saket Gangulakunti. See `LICENSE`.
+Kit layout
+text
+PyWin2Droid/
+  PyWin2Droid.exe          GUI + CLI launcher
+  JOIN-PARTS.bat            re-joins split delivery parts (if used)
+  runtime/
+    python/                 embedded Python 3.12 (build side)
+    jdk/                   Temurin JDK 17 (build side + embedded app runtime)
+    android/
+      build-tools/35.0.0/  aapt2, d8, zipalign, apksigner
+      platform-35/         android.jar
+      platform-tools/      adb
+      licenses/             pre-accepted
+  tools/                   analysis + build scripts
+  README.md                this file
+PyWin2Droid — Python Windows in, Android out.
